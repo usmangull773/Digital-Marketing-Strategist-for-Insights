@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Strategic Insights Snapshot / Live Finance and Insurance Read</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blue:#2a78d6;
+    --blue-ink:#1c5cab;
+    --emerald:#12a37a;
+    --violet:#4a3aa7;
+    --ink:#0e1526;
+    --ink-2:#414b60;
+    --muted:#7b8598;
+    --surface:#ffffff;
+    --page:#eef2f8;
+    --line:rgba(14,21,38,0.09);
+    --line-strong:rgba(14,21,38,0.14);
+    --shadow:0 1px 2px rgba(14,21,38,0.04), 0 12px 32px rgba(14,21,38,0.06);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 100% -10%, rgba(42,120,214,0.10), transparent 60%),
+      radial-gradient(1000px 500px at -10% 0%, rgba(18,163,122,0.08), transparent 55%),
+      var(--page);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding:clamp(18px,4vw,56px) clamp(16px,4vw,40px);
+  }
+  .wrap{max-width:1060px;margin:0 auto;}
+
+  /* Header */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--blue-ink);
+    background:rgba(42,120,214,0.10);
+    border:1px solid rgba(42,120,214,0.18);
+    padding:7px 13px;border-radius:999px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 3px rgba(18,163,122,0.18);}
+  h1{
+    font-size:clamp(27px,4.4vw,44px);
+    line-height:1.1;font-weight:800;letter-spacing:-0.02em;
+    margin:20px 0 0;max-width:19ch;
+  }
+  h1 .hl{color:var(--blue);}
+  .lede{
+    margin-top:16px;max-width:66ch;
+    font-size:clamp(15px,1.7vw,18px);color:var(--ink-2);font-weight:400;
+  }
+  .meta-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:600;color:var(--ink-2);
+    background:var(--surface);border:1px solid var(--line);
+    padding:8px 13px;border-radius:999px;box-shadow:var(--shadow);
+  }
+  .chip svg{width:14px;height:14px;}
+
+  /* Proof banner */
+  .proof{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    margin-top:26px;padding:16px 20px;border-radius:14px;
+    background:linear-gradient(90deg, rgba(18,163,122,0.10), rgba(42,120,214,0.07));
+    border:1px solid rgba(18,163,122,0.22);
+  }
+  .proof .pill{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#0a7a5a;background:rgba(18,163,122,0.16);padding:6px 11px;border-radius:999px;white-space:nowrap;}
+  .proof .ptxt{font-size:14.5px;color:var(--ink-2);flex:1;min-width:240px;}
+  .proof .ptxt b{color:var(--ink);font-weight:700;}
+
+  /* Section heads */
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:44px 0 18px;flex-wrap:wrap;}
+  .sec-head h2{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+  .sec-head .rule{flex:1;height:1px;background:var(--line);min-width:30px;}
+
+  /* Stat tiles */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .tile{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 20px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue);opacity:.85;}
+  .tile.g::before{background:var(--emerald);}
+  .tile.v::before{background:var(--violet);}
+  .tile .num{font-size:33px;font-weight:800;letter-spacing:-0.02em;line-height:1;}
+  .tile .num small{font-size:17px;font-weight:700;color:var(--muted);}
+  .tile .lab{margin-top:9px;font-size:13px;color:var(--ink-2);font-weight:500;}
+  .tiles-note{margin-top:12px;font-size:12.5px;color:var(--muted);}
+
+  /* Insight cards */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 22px 20px;box-shadow:var(--shadow);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(14,21,38,0.05),0 20px 44px rgba(14,21,38,0.10);border-color:var(--line-strong);}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;}
+  .tag{
+    font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--blue-ink);background:rgba(42,120,214,0.09);
+    padding:5px 10px;border-radius:7px;
+  }
+  .prio{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+  .prio .pd{width:6px;height:6px;border-radius:50%;}
+  .prio.win{color:#0a7a5a;background:rgba(18,163,122,0.12);}
+  .prio.win .pd{background:var(--emerald);}
+  .prio.bet{color:#3a2e86;background:rgba(74,58,167,0.11);}
+  .prio.bet .pd{background:var(--violet);}
+  .card h3{font-size:17.5px;font-weight:700;letter-spacing:-0.01em;margin-bottom:14px;}
+  .row{display:flex;gap:11px;margin-top:11px;}
+  .row .k{
+    flex:0 0 auto;width:104px;font-size:11.5px;font-weight:700;letter-spacing:.03em;
+    text-transform:uppercase;color:var(--muted);padding-top:2px;
+  }
+  .row .val{font-size:14.5px;color:var(--ink-2);flex:1;}
+  .row.act .val{color:var(--ink);font-weight:500;}
+  .row.act .k{color:var(--emerald);}
+
+  /* Footer panels */
+  .foot-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:20px;}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);}
+  .panel h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+  .plist{list-style:none;display:grid;gap:11px;}
+  .plist li{display:flex;align-items:flex-start;gap:11px;font-size:14.5px;color:var(--ink-2);}
+  .plist .mk{margin-top:2px;flex:0 0 auto;width:9px;height:9px;border-radius:50%;}
+  .mk.win{background:var(--emerald);}
+  .mk.bet{background:var(--violet);}
+  .panel.note{background:linear-gradient(180deg,#0e1526,#131c31);border:none;color:#e7ecf5;}
+  .panel.note h4{color:#9fb2d4;}
+  .panel.note p{font-size:15px;line-height:1.6;color:#cdd7ea;}
+  .panel.note p strong{color:#fff;font-weight:700;}
+
+  .sign{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);}
+  .sign .who{font-size:13.5px;color:var(--muted);max-width:66ch;}
+  .sign .who b{color:var(--ink-2);font-weight:700;}
+  .sign .cta{font-size:13.5px;font-weight:700;color:var(--blue);}
+
+  @media(max-width:820px){
+    .tiles{grid-template-columns:repeat(2,1fr);}
+    .cards{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+  }
+  @media(max-width:460px){
+    .tiles{grid-template-columns:1fr;}
+    .row .k{width:90px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <span class="eyebrow"><span class="dot"></span>Strategic Insights Snapshot &nbsp;/&nbsp; Live Read</span>
+    <h1>An outside-in read of a live <span class="hl">finance and insurance</span> site, zero account access.</h1>
+    <p class="lede">To show the kind of objective, data-led thinking you are after, I ran a quick teardown of a live Quebec insurance broker site (name withheld). No login, no data feed, just what is observable from the outside. Every figure below is real and measured. With your GA4 and Google Ads data in hand, week one goes far deeper.</p>
+    <div class="meta-strip">
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2a78d6" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        Live site, name withheld
+      </span>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#12a37a" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Observed in minutes, from outside
+      </span>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4a3aa7" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        Finance and insurance, Quebec
+      </span>
+    </div>
+
+    <!-- PROOF -->
+    <div class="proof">
+      <span class="pill">Track record</span>
+      <span class="ptxt">On a paid-search account I work on, a focused, data-led review cut one campaign's cost per lead from <b>&pound;1,305 to &pound;383</b> in a single month, about <b>70 percent lower</b>, while phone leads on the account rose <b>417 percent</b>. Same objective lens, applied to your accounts.</span>
+    </div>
+  </header>
+
+  <!-- STAT TILES -->
+  <div class="sec-head"><h2>What the outside read found</h2><span class="rule"></span></div>
+  <div class="tiles">
+    <div class="tile">
+      <div class="num">~7<small>s</small></div>
+      <div class="lab">to fully load the homepage, on a 1 second server response</div>
+    </div>
+    <div class="tile g">
+      <div class="num">5</div>
+      <div class="lab">click-to-call links on the page, with no call tracking detected behind them</div>
+    </div>
+    <div class="tile v">
+      <div class="num">0</div>
+      <div class="lab">Google Ads conversion tag or Meta pixel found on the homepage</div>
+    </div>
+    <div class="tile g">
+      <div class="num">193</div>
+      <div class="lab">character meta description, so the search snippet gets cut off</div>
+    </div>
+  </div>
+  <p class="tiles-note">Every number here was observed live from the public site in August 2026, with no account access. These are the surface signals. The account's own GA4 and Ads data would sharpen and quantify each one.</p>
+
+  <!-- INSIGHT CARDS -->
+  <div class="sec-head"><h2>Six opportunities the data points to</h2><span class="rule"></span></div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-top"><span class="tag">Measurement</span><span class="prio win"><span class="pd"></span>Quick win</span></div>
+      <h3>Phone leads are invisible to reporting.</h3>
+      <div class="row"><div class="k">Data shows</div><div class="val">Five click-to-call links sit on the homepage, but no call tracking is detected, so phone enquiries likely never reach analytics or bidding.</div></div>
+      <div class="row"><div class="k">Opportunity</div><div class="val">In insurance the phone is a primary conversion, so this is likely one of the biggest blind spots on the site.</div></div>
+      <div class="row act"><div class="k">Test to run</div><div class="val">Add call tracking, set calls as a conversion, and let reporting and Smart Bidding see the full picture.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="tag">Paid foundation</span><span class="prio win"><span class="pd"></span>Quick win</span></div>
+      <h3>No conversion tag, no remarketing base.</h3>
+      <div class="row"><div class="k">Data shows</div><div class="val">GA4 and Tag Manager are live, but there is no Google Ads conversion tag and no Meta pixel on the homepage.</div></div>
+      <div class="row"><div class="k">Opportunity</div><div class="val">Without these, paid campaigns cannot optimize to real outcomes and warm audiences cannot be rebuilt or retargeted.</div></div>
+      <div class="row act"><div class="k">Test to run</div><div class="val">Deploy the Ads conversion tag and a pixel through the existing Tag Manager, then build remarketing audiences.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="tag">Site speed</span><span class="prio bet"><span class="pd"></span>Bigger bet</span></div>
+      <h3>The page is slow where it costs most.</h3>
+      <div class="row"><div class="k">Data shows</div><div class="val">The homepage took around 7 seconds to fully load, on a 1 second server response, while pulling 18 separate scripts.</div></div>
+      <div class="row"><div class="k">Opportunity</div><div class="val">Slow load on mobile quietly drops paid and organic conversions and raises the cost of every click.</div></div>
+      <div class="row act"><div class="k">Test to run</div><div class="val">Cut and defer non-essential scripts, compress the hero, and cache the server response, then re-measure.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="tag">Behaviour data</span><span class="prio win"><span class="pd"></span>Quick win</span></div>
+      <h3>No view of where visitors hesitate.</h3>
+      <div class="row"><div class="k">Data shows</div><div class="val">No behaviour analytics such as Hotjar or Microsoft Clarity is present, so drop-off points are unmeasured.</div></div>
+      <div class="row"><div class="k">Opportunity</div><div class="val">Seeing exactly where quote-seekers stall turns guesswork into a ranked list of fixes.</div></div>
+      <div class="row act"><div class="k">Test to run</div><div class="val">Add a free behaviour tool, watch the quote path for two weeks, and prioritize the friction points it reveals.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="tag">SEO</span><span class="prio win"><span class="pd"></span>Quick win</span></div>
+      <h3>The search snippet is being truncated.</h3>
+      <div class="row"><div class="k">Data shows</div><div class="val">The page title runs 77 characters and the meta description 193, both longer than Google displays, so the snippet is cut off.</div></div>
+      <div class="row"><div class="k">Opportunity</div><div class="val">A tighter, benefit-led snippet lifts click-through on the same rankings, at no media cost.</div></div>
+      <div class="row act"><div class="k">Test to run</div><div class="val">Rewrite the title under 60 characters and the description under 155, leading with price and independence.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="tag">Conversion path</span><span class="prio bet"><span class="pd"></span>Bigger bet</span></div>
+      <h3>Intent is handed off, not captured.</h3>
+      <div class="row"><div class="k">Data shows</div><div class="val">The homepage has no inline quote capture; the main path sends a ready visitor to a phone call or a separate step.</div></div>
+      <div class="row"><div class="k">Opportunity</div><div class="val">Capturing a few details at the moment of intent holds the lead even when the visitor is not ready to call.</div></div>
+      <div class="row act"><div class="k">Test to run</div><div class="val">Add a short inline quote-start block on the homepage and A/B it against the current call-first layout.</div></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER PANELS -->
+  <div class="foot-grid">
+    <div class="panel">
+      <h4>How to read the list</h4>
+      <ul class="plist">
+        <li><span class="mk win"></span><span><b style="color:var(--ink)">Quick wins</b> move fast with low effort: call tracking, the conversion tag and pixel, a behaviour tool, and the search snippet.</span></li>
+        <li><span class="mk bet"></span><span><b style="color:var(--ink)">Bigger bets</b> take setup but raise the ceiling: site speed and an inline quote-capture path.</span></li>
+      </ul>
+    </div>
+    <div class="panel note">
+      <h4>Why this matters</h4>
+      <p>This was found from the <strong>outside, in minutes</strong>, with no account access. The point is not this one site. It is the objective, data-first lens I would bring to your accounts, where GA4 and Ads data make the read far sharper.</p>
+    </div>
+  </div>
+
+  <div class="sign">
+    <div class="who">Prepared as a <b>working sample</b> of the monthly insight. Real, observed data on a live finance and insurance site. Your accounts get the same lens, backed by their own numbers.</div>
+    <div class="cta">Sharp bullets, backed by data, every month.</div>
+  </div>
+
+</div>
+</body>
+</html>
